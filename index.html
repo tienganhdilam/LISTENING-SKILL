@@ -1,133 +1,81 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LISTENING SKILL | TIẾNG ANH DÌ LAM</title>
+<title>LISTENING SKILL</title>
 
 <style>
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #263449;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  margin: 0;
+  padding: 25px 18px;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #263445;
 }
 
 .container {
-    width: 100%;
-    max-width: 650px;
-    background: white;
-    padding: 40px 30px;
-    border-radius: 20px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  max-width: 600px;
+  margin: 30px auto;
 }
 
-header {
-    text-align: center;
-    margin-bottom: 35px;
+.header {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-header h1 {
-    color: #2875bd;
-    font-size: 28px;
-    margin: 0 0 10px;
-    letter-spacing: 1px;
+.header h1 {
+  color: #245b8f;
+  font-size: 27px;
+  margin-bottom: 8px;
 }
 
-header p {
-    color: #8492a6;
-    font-size: 14px;
+.header p {
+  color: #718096;
+  letter-spacing: 2px;
+  font-size: 13px;
 }
 
-.section-title {
-    font-size: 14px;
-    color: #8492a6;
-    margin-bottom: 15px;
-    font-weight: bold;
-    letter-spacing: 1px;
+.lesson {
+  display: block;
+  background: white;
+  padding: 22px;
+  margin-bottom: 16px;
+  border-radius: 15px;
+  border: 1px solid #e2eaf2;
+  text-decoration: none;
+  color: #263445;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
 }
 
-.week {
-    display: flex;
-    align-items: center;
-    padding: 22px;
-    border: 1px solid #e5eaf0;
-    border-radius: 14px;
-    text-decoration: none;
-    color: #263449;
-    transition: 0.2s;
-    margin-bottom: 15px;
+.lesson h2 {
+  color: #245b8f;
+  font-size: 19px;
+  margin: 0 0 8px;
 }
 
-.week:hover {
-    background: #f3f8ff;
-    border-color: #3984d6;
-    transform: translateY(-2px);
-}
-
-.week-number {
-    width: 52px;
-    height: 52px;
-    background: #e8f2ff;
-    color: #2875bd;
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 17px;
-    flex-shrink: 0;
-}
-
-.week-info {
-    margin-left: 17px;
-}
-
-.week-info h2 {
-    font-size: 17px;
-    margin: 0 0 6px;
-}
-
-.week-info p {
-    font-size: 13px;
-    color: #8492a6;
-    margin: 0;
+.lesson p {
+  color: #718096;
+  font-size: 14px;
+  margin: 0;
 }
 
 .arrow {
-    margin-left: auto;
-    font-size: 25px;
-    color: #3984d6;
+  float: right;
+  color: #245b8f;
+  font-size: 22px;
 }
 
 footer {
-    text-align: center;
-    margin-top: 35px;
-    padding-top: 20px;
-    border-top: 1px solid #edf0f4;
-    color: #a0aaba;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-@media(max-width: 480px) {
-    .container {
-        padding: 30px 20px;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
+  text-align: center;
+  margin-top: 40px;
+  color: #9aa5b1;
+  font-size: 12px;
+  letter-spacing: 1px;
 }
 </style>
 </head>
@@ -136,27 +84,26 @@ footer {
 
 <div class="container">
 
-    <header>
-        <h1>LISTENING SKILL</h1>
-        <p>Improve your listening, one week at a time.</p>
-    </header>
+  <div class="header">
+    <h1>LISTENING SKILL</h1>
+    <p>TIẾNG ANH DÌ LAM</p>
+  </div>
 
-    <div class="section-title">YOUR LESSONS</div>
+  <a class="lesson" href="./WEEK%201/">
+    <span class="arrow">→</span>
+    <h2>WEEK 1</h2>
+    <p>Listening practice – Week 1</p>
+  </a>
 
-    <a class="week" href="WEEK%201/">
-        <div class="week-number">01</div>
+  <a class="lesson" href="./Day4/">
+    <span class="arrow">→</span>
+    <h2>DAY 4</h2>
+    <p>Listening Dictation & Grammar Practice</p>
+  </a>
 
-        <div class="week-info">
-            <h2>WEEK 1</h2>
-            <p>Listening & Dictation Practice</p>
-        </div>
-
-        <div class="arrow">›</div>
-    </a>
-
-    <footer>
-        TIẾNG ANH DÌ LAM
-    </footer>
+  <footer>
+    LISTEN • PRACTICE • IMPROVE
+  </footer>
 
 </div>
 
