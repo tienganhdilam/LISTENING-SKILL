@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffaf4">
+<title>The Cuckoo – Grammar & Vocabulary</title>
+<style>
+:root{--ink:#344054;--muted:#788397;--blue:#7caee8;--mint:#dff4e8;--pink:#ffe5e8;--yellow:#fff3cc;--paper:#fffaf4;--line:#eee8df;--lav:#eee9ff;--navy:#315b83}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(100%,760px);margin:auto;padding:22px 16px 44px}
+.brand{font-size:12px;font-weight:750;letter-spacing:1.2px;color:#8290a5}
+.brand-main{font-size:clamp(25px,6vw,34px);font-weight:900;letter-spacing:1.5px;line-height:1.15;color:var(--navy);margin:0 0 5px}
+.heading{font-size:clamp(16px,3.8vw,20px);margin:0 0 8px;font-weight:650;letter-spacing:.25px;color:#8492a6}
+.intro{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:19px;margin:14px 0;box-shadow:0 8px 25px #75654b0b}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.count{font-weight:750}
+.pill{background:var(--lav);padding:6px 12px;border-radius:30px;font-size:13px;color:#685c9b}
+.track{height:9px;background:#f0eee9;border-radius:20px;overflow:hidden;margin:14px 0 4px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#9fc7f4,#9bdcbd);transition:width .25s}
+.section{display:inline-block;background:#eaf4ff;color:#527ca8;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:750;margin:4px 0 12px}
+.qtitle{font-size:18px;font-weight:800;margin:0 0 9px}
+.context{background:#fff8e7;border:1px solid #f3e8c9;border-radius:14px;padding:12px 14px;margin:10px 0 15px}
+.prompt{font-size:15px;margin:8px 0 14px}
+.options{display:grid;gap:9px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border:1.5px solid #e9e7e2;border-radius:14px;background:#fff;cursor:pointer;transition:.15s}
+.option:hover{border-color:#a9c9ed;background:#f9fcff}
+.option input{margin:4px 0 0;accent-color:#77a9e5;flex:0 0 auto}
+.option.selected{border-color:#8bb9ea;background:#f0f7ff}
+.option.correct{border-color:#8ed0a4;background:#edfaf1}
+.option.incorrect{border-color:#efa0a8;background:#fff0f1}
+textarea{width:100%;min-height:105px;resize:vertical;border:2px solid #e7e5e1;border-radius:15px;padding:13px 14px;font:16px/1.6 system-ui,sans-serif;outline:none;color:var(--ink);background:#fff}
+textarea:focus{border-color:#9fc5ed;box-shadow:0 0 0 3px #9fc5ed33}
+textarea:disabled{background:#fafafa}
+.write-item{margin:12px 0}
+.write-item label{display:block;font-weight:650;margin:0 0 7px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+button{border:0;border-radius:13px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+.primary{background:#dcecff;color:#416c9d}
+.soft{background:#f0eee9;color:#687386}
+.retry{background:#ffe2e5;color:#a44e5b}
+.goodbtn{background:#dff4e8;color:#397652}
+.feedback{margin-top:13px;padding:11px 13px;border-radius:13px;font-size:14px;display:none}
+.feedback.good{display:block;background:#edfaf1;border:1px solid #b9e4c6;color:#32734a}
+.feedback.bad{display:block;background:#fff0f1;border:1px solid #f2c1c6;color:#a34450}
+.feedback.note{display:block;background:#fff8e7;border:1px solid #f3e8c9;color:#77653d}
+.model{display:none;background:#f4f8ff;border:1px solid #dce9f8;border-radius:14px;padding:13px;margin-top:12px}
+.model.show{display:block}
+.model strong{color:#416c9d}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.result{display:none;text-align:center;padding:26px 18px}
+.percent{font-size:54px;line-height:1.15;font-weight:850;color:#548c72;margin:10px}
+.result p{margin:8px 0 18px;color:var(--muted)}
+.review-list{margin:20px 0 4px;text-align:left;display:grid;gap:8px}
+.review-item{padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.45}
+.review-item.good{background:#edfaf1;color:#32734a;border:1px solid #b9e4c6}
+.review-item.bad{background:#fff0f1;color:#a34450;border:1px solid #f2c1c6}
+.review-item.open{background:#f5f4f1;color:#77746e;border:1px solid #ece9e3}
+.small{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:520px){.wrap{padding:16px 12px 30px}.card{padding:15px;border-radius:18px}.qtitle{font-size:17px}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand brand-main">TIẾNG ANH DÌ LAM</div>
+  <h1 class="heading">THE CUCKOO – GRAMMAR &amp; VOCABULARY</h1>
+  <p class="intro">Hiểu ngữ cảnh · Nhận diện cấu trúc · Tự diễn đạt bằng tiếng Anh</p>
+
+  <section class="card" id="practice">
+    <div class="topline"><div class="count" id="counter">Question 1 / 28</div><div class="pill" id="sectionPill">VERB FORMS &amp; TENSES</div></div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="section" id="sectionLabel"></div>
+    <h2 class="qtitle" id="qtitle"></h2>
+    <div id="questionBody"></div>
+    <div class="actions" id="actions">
+      <button class="primary" id="checkBtn" type="button">Check</button>
+      <button class="soft hidden" id="modelBtn" type="button">Gợi ý đáp án</button>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="model" id="modelAnswer"></div>
+    <div class="nav">
+      <button class="soft" id="prevBtn" type="button">Previous</button>
+      <button class="primary" id="nextBtn" type="button">Next</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result">
+    <div class="brand">PRACTICE COMPLETE</div>
+    <div class="pill" id="scoreLine">Multiple-choice results</div>
+    <div class="percent" id="percent">0%</div>
+    <p id="resultLine"></p>
+    <p class="small">Các câu tự viết được để ở chế độ tự đánh giá vì có thể có nhiều cách diễn đạt đúng.</p>
+    <div class="review-list" id="reviewList"></div>
+    <div class="actions" style="justify-content:center">
+      <button class="retry" id="restartBtn" type="button">Try Again</button>
+    </div>
+  </section>
+</main>
+<script>
+
+// Sound effects: synthesized locally with Web Audio (no external audio files).
+let audioContext = null;
+function playTone(frequency, duration, type="sine", volume=0.055, delay=0) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!audioContext) audioContext = new AudioCtx();
+    if (audioContext.state === "suspended") audioContext.resume();
+    const start = audioContext.currentTime + delay;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start(start);
+    oscillator.stop(start + duration + 0.02);
+  } catch (error) {
+    // Audio is an enhancement; the exercise remains fully usable if unavailable.
+  }
+}
+function playClick() {
+  playTone(720, 0.045, "sine", 0.025);
+}
+function playCorrect() {
+  playTone(660, 0.12, "sine", 0.06, 0);
+  playTone(880, 0.18, "sine", 0.065, 0.11);
+}
+function playIncorrect() {
+  playTone(250, 0.18, "triangle", 0.055, 0);
+  playTone(190, 0.22, "triangle", 0.05, 0.13);
+}
+
+const questions = [
+{section:"VERB FORMS & TENSES",title:"Câu 1. BUILD – BUILT",type:"mc",context:"Hôm qua, Tom xây một chiếc tổ nhỏ cho chim.",options:["Tom builds a small nest yesterday.","Tom built a small nest yesterday.","Tom has built a small nest yesterday."],correct:1,explain:"Yesterday xác định một thời điểm đã kết thúc trong quá khứ, vì vậy dùng Past Simple: built."},
+{section:"VERB FORMS & TENSES",title:"Câu 2. SIT – SAT",type:"mc",context:"Chim mẹ thường đậu trên cành cây mỗi buổi sáng.",options:["The mother bird sat on a branch every morning.","The mother bird sits on a branch every morning.","The mother bird has sat on a branch every morning."],correct:1,explain:"Đây là thói quen lặp lại. Dùng Present Simple; chủ ngữ số ít nên sit đổi thành sits."},
+{section:"VERB FORMS & TENSES",title:"Câu 3. FEED – FED",type:"mc",context:"Bạn đang kể về thói quen sinh hoạt hằng ngày của một con chim mẹ. Mỗi sáng, nó đều cho chim non ăn.",options:["The mother bird fed her baby every morning.","The mother bird feeds her baby every morning.","The mother bird has fed her baby every morning."],correct:1,explain:"Hành động lặp lại mỗi sáng là thói quen, nên dùng Present Simple: feeds."},
+{section:"VERB FORMS & TENSES",title:"Câu 4. FLY – FLEW",type:"mc",context:"Tuần trước, con chim bay sang một khu vườn khác.",options:["The bird flies to another garden last week.","The bird has flown to another garden last week.","The bird flew to another garden last week."],correct:2,explain:"Last week là khoảng thời gian quá khứ đã kết thúc, nên dùng Past Simple: flew."},
+{section:"VERB FORMS & TENSES",title:"Câu 5. COME – CAME",type:"mc",context:"Mỗi mùa xuân, những con chim này thường đến khu vườn để làm tổ.",options:["These birds came to the garden every spring.","These birds come to the garden every spring.","These birds have come to the garden every spring."],correct:1,explain:"Every spring diễn tả một thói quen hoặc sự việc lặp lại, nên dùng Present Simple: come."},
+{section:"VERB FORMS & TENSES",title:"Câu 6. THROW – THREW",type:"mc",context:"Loài chim cu thường đẩy trứng của những loài chim khác ra khỏi tổ.",options:["The cuckoo threw other birds' eggs out of their nests.","The cuckoo throws other birds' eggs out of their nests.","The cuckoo has thrown other birds' eggs out of their nests."],correct:1,explain:"Câu này mô tả tập tính của loài chim nói chung, nên dùng Present Simple: throws."},
+{section:"VERB FORMS & TENSES",title:"Câu 7. LAY – LAID",type:"mc",context:"Hôm qua, con chim đẻ một quả trứng trong tổ.",options:["The bird lays an egg in the nest yesterday.","The bird laid an egg in the nest yesterday.","The bird has laid an egg in the nest yesterday."],correct:1,explain:"Yesterday là thời điểm quá khứ đã kết thúc, nên dùng Past Simple: laid."},
+{section:"NEVER & PRESENT PERFECT",title:"Câu 8. NEVER có phải dấu hiệu của Present Perfect?",type:"mc",context:"Từ never có phải là dấu hiệu nhận biết của thì hiện tại hoàn thành không?",options:["Có. Khi gặp never, chúng ta luôn phải dùng Present Perfect.","Không. Never có thể được sử dụng với nhiều thì khác nhau, tùy ngữ cảnh.","Có. Never chỉ được sử dụng với Present Perfect và Past Perfect."],correct:1,explain:"Never mang nghĩa “không bao giờ/chưa từng”, nhưng bản thân nó không quyết định thì. Thì phụ thuộc vào khung thời gian và góc nhìn của người nói."},
+{section:"NEVER & PRESENT PERFECT",title:"Câu 9. Vì sao đoạn văn dùng Past Simple?",type:"mc",context:"Trong bài đọc có câu: “She never built a nest.” Tại sao tác giả sử dụng Past Simple thay vì Present Perfect?",options:["Vì never luôn đi với Past Simple khi kể chuyện về động vật.","Vì câu chuyện đang kể lại các sự việc trong một bối cảnh quá khứ.","Vì Present Perfect không thể sử dụng với động vật."],correct:1,explain:"Câu chuyện được kể trong một khung thời gian quá khứ. Never không bắt buộc phải đi với Present Perfect."},
+{section:"NEVER & PRESENT PERFECT",title:"Câu 10. So sánh hai cách nhìn nhận thời gian",type:"mc",context:"So sánh: “She never built a nest.” và “She has never built a nest.” Điểm khác biệt chính về cách nhìn nhận thời gian là gì?",options:["Hai câu hoàn toàn giống nhau về ý nghĩa và cách sử dụng.","Câu thứ nhất nhìn nhận hành động trong một bối cảnh thời gian thuộc về quá khứ. Câu thứ hai nhìn nhận trải nghiệm từ quá khứ cho đến hiện tại.","Câu thứ nhất nói về thói quen hiện tại; câu thứ hai nói về một hành động đang diễn ra."],correct:1,explain:"Past Simple đặt sự việc trong bối cảnh quá khứ. Present Perfect nhìn trải nghiệm từ quá khứ đến hiện tại. Lưu ý: đây là cách phân biệt góc nhìn, không phải quy tắc máy móc chỉ dựa vào never."},
+{section:"IRREGULAR VERBS",title:"Câu 11. BUILT",type:"mc",context:"Trong bài đọc, built là dạng quá khứ của động từ nào?",options:["Buy","Build","Bring"],correct:1,explain:"Build – built – built: xây dựng."},
+{section:"IRREGULAR VERBS",title:"Câu 12. SAT",type:"mc",context:"Sat là dạng quá khứ của động từ nào?",options:["Sit","Set","Stand"],correct:0,explain:"Sit – sat – sat: ngồi/đậu."},
+{section:"IRREGULAR VERBS",title:"Câu 13. FED",type:"mc",context:"Fed là dạng quá khứ của động từ nào?",options:["Feel","Find","Feed"],correct:2,explain:"Feed – fed – fed: cho ăn."},
+{section:"IRREGULAR VERBS",title:"Câu 14. FLEW",type:"mc",context:"Flew là dạng quá khứ của động từ nào?",options:["Flow","Fly","Fall"],correct:1,explain:"Fly – flew – flown: bay."},
+{section:"IRREGULAR VERBS",title:"Câu 15. CAME",type:"mc",context:"Came là dạng quá khứ của động từ nào?",options:["Come","Become","Can"],correct:0,explain:"Come – came – come: đến."},
+{section:"IRREGULAR VERBS",title:"Câu 16. THREW",type:"mc",context:"Threw là dạng quá khứ của động từ nào?",options:["Throw","Through","Turn"],correct:0,explain:"Throw – threw – thrown: ném."},
+{section:"IRREGULAR VERBS",title:"Câu 17. LAID",type:"mc",context:"Laid là dạng quá khứ của động từ nào?",options:["Lie","Lay","Lead"],correct:1,explain:"Lay – laid – laid: đẻ (trứng), đặt/để vật gì xuống."},
+{section:"OWN",title:"Câu 18. Ý nghĩa của OWN",type:"mc",context:"Trong câu “She never sat on her own eggs.”, từ own có ý nghĩa gì trong ngữ cảnh này?",options:["Những quả trứng thuộc về một con chim khác.","Chính những quả trứng của nó, không phải trứng của con chim khác.","Những quả trứng mà nó tìm thấy trong tổ."],correct:1,explain:"Own nhấn mạnh quyền sở hữu hoặc mối liên hệ riêng: trứng của chính nó."},
+{section:"OWN",title:"Câu 19. Sử dụng OWN",type:"write",context:"Dịch các câu sau sang tiếng Anh, sử dụng own.",prompts:["Tôi có phòng riêng của mình.","Cô ấy muốn có công việc kinh doanh riêng.","Họ tự xây ngôi nhà của chính mình.","Tôi muốn tự làm việc này, không cần ai giúp đỡ."],model:["I have my own room.","She wants to have her own business.","They built their own house.","I want to do this on my own."],note:"Có thể có nhiều cách dịch đúng. Hãy chú ý dùng own để nhấn mạnh “của riêng/chính mình”; on my own diễn tả tự làm một mình."},
+{section:"OWN",title:"Câu 20. Vì sao có thể dùng “her own”?",type:"mc",context:"Trong câu “And she laid one of her own in its place.”, tại sao tác giả có thể sử dụng one of her own thay vì one of her own eggs?",options:["Vì own luôn có thể thay thế cho danh từ.","Vì danh từ eggs đã được nhắc đến hoặc đã rõ trong ngữ cảnh nên có thể được lược bỏ.","Vì one of her own là một thành ngữ cố định không cần danh từ."],correct:1,explain:"One of her own được hiểu là one of her own eggs. Danh từ eggs có thể được lược bỏ vì người đọc đã biết đang nói về trứng."},
+{section:"WATCH + OBJECT + VERB",title:"Câu 21. WATCH + O + V",type:"mc",context:"Trong bài đọc: “She watched a small bird build a perfect nest.” Cấu trúc watch + object + bare infinitive diễn tả ý nghĩa nào?",options:["Cô ấy nhìn thấy con chim nhỏ trong khi nó đang ngủ.","Cô ấy quan sát con chim nhỏ thực hiện hành động xây một chiếc tổ hoàn chỉnh.","Cô ấy muốn con chim nhỏ xây một chiếc tổ hoàn chỉnh."],correct:1,explain:"Watch + object + bare infinitive thường diễn tả việc quan sát hành động như một sự việc tổng thể/trọn vẹn."},
+{section:"WATCH + OBJECT + VERB",title:"Câu 22. Tự dịch câu",type:"write",context:"Dịch câu sau sang tiếng Anh: Tôi nhìn thấy con chim bay khỏi tổ.",prompts:["Bản dịch tiếng Anh:"],model:["I watched the bird fly away from the nest."],note:"Một cách diễn đạt phù hợp là “I watched the bird fly away from the nest.” Hãy tự chọn cấu trúc dựa trên ý định muốn diễn đạt."},
+{section:"WATCH + OBJECT + V-ING",title:"Câu 23. WATCH + O + V-ING",type:"mc",context:"Câu “She watched a small bird building a nest.” diễn tả điều gì?",options:["Cô ấy quan sát con chim trong khi nó đang thực hiện các hoạt động xây tổ.","Cô ấy yêu cầu con chim nhỏ xây tổ.","Cô ấy chỉ nhìn thấy chiếc tổ sau khi con chim đã xây xong."],correct:0,explain:"Watch + object + V-ing nhấn mạnh hành động đang diễn ra trong lúc quan sát. Cấu trúc không tự động hàm ý người quan sát chú ý đến từng cử chỉ nhỏ."},
+{section:"WATCH + OBJECT + V-ING",title:"Câu 24. Tự dịch và giải thích ý định",type:"write",context:"Dịch câu sau sang tiếng Anh: Tôi ngồi nhìn những con chim đang bay trên bầu trời.",prompts:["Bản dịch tiếng Anh:","Bạn muốn diễn tả điều gì khi viết câu này?","Bạn muốn người đọc hình dung hành động của những con chim như thế nào?"],model:["I sat watching the birds flying in the sky.","Ví dụ: Tôi muốn diễn tả mình ngồi quan sát những con chim.","Ví dụ: Tôi muốn người đọc hình dung những con chim đang bay và hành động bay đang diễn ra trong lúc tôi quan sát."],note:"Đây là câu mở. Có nhiều cách diễn đạt đúng. Một cách viết tự nhiên là “I sat watching the birds flying in the sky.” Phần giải thích cần thể hiện được ý định và góc nhìn của người viết."},
+{section:"TO + VERB",title:"Câu 25. TO + V diễn tả mục đích",type:"mc",context:"Trong câu “When the mother flew away to find food.”, cụm từ to find food diễn tả ý nghĩa nào?",options:["Con chim bay đi vì nó đã tìm thấy thức ăn.","Con chim bay đi với mục đích tìm kiếm thức ăn.","Con chim bay đi trong khi đang ăn thức ăn."],correct:1,explain:"To find food là động từ nguyên mẫu có to, diễn tả mục đích: bay đi để tìm thức ăn."},
+{section:"TO + VERB",title:"Câu 26. Tự dịch câu",type:"write",context:"Dịch câu sau sang tiếng Anh: Cô ấy đến khu vườn để tìm một chiếc tổ.",prompts:["Bản dịch tiếng Anh:"],model:["She came to the garden to find a nest."],note:"Một cách diễn đạt phù hợp: “She came to the garden to find a nest.” Cụm to find a nest nêu mục đích cô ấy đến khu vườn."},
+{section:"THROW + OBJECT + DOWN FROM",title:"Câu 27. THREW + OBJECT + DOWN FROM",type:"mc",context:"Trong câu “She threw one egg down from the nest.”, cụm từ down from the nest giúp người đọc hiểu điều gì?",options:["Quả trứng được mang từ một nơi khác đến tổ.","Quả trứng được ném từ trong tổ xuống phía dưới.","Quả trứng được đặt nhẹ nhàng bên trong tổ."],correct:1,explain:"Throw one egg diễn tả ném một quả trứng; down from the nest cho biết hướng chuyển động từ tổ xuống phía dưới."},
+{section:"THROW + OBJECT + DOWN FROM",title:"Câu 28. Tự dịch câu",type:"write",context:"Dịch câu sau sang tiếng Anh: Cậu bé ném quả bóng từ trên cây xuống đất.",prompts:["Bản dịch tiếng Anh:"],model:["The boy threw the ball down from the tree to the ground."],note:"Một cách diễn đạt phù hợp: “The boy threw the ball down from the tree to the ground.” Cách diễn đạt có thể thay đổi miễn là giữ đúng hành động và hướng chuyển động."}
+];
+let index=0, answers={}, checked={}, mcCorrect=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[index];
+ $("counter").textContent=`Question ${index+1} / ${questions.length}`;
+ $("sectionPill").textContent="";
+ $("sectionLabel").textContent="";
+ $("bar").style.width=((index)/questions.length*100)+"%";
+ $("qtitle").textContent=q.title.replace(/^Câu\\s+\\d+\\./,`Câu ${index+1}.`);
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("modelAnswer").className="model";$("modelAnswer").replaceChildren();
+ $("modelBtn").classList.add("hidden");
+ const body=$("questionBody");body.replaceChildren();
+ if(q.context){const c=document.createElement("div");c.className="context";c.textContent=q.context;body.append(c)}
+ if(q.type==="mc"){
+  const list=document.createElement("div");list.className="options";
+  q.options.forEach((opt,i)=>{
+   const label=document.createElement("label");label.className="option";
+   if(answers[index]===String(i))label.classList.add("selected");
+   const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value=i;radio.checked=answers[index]===String(i);
+   radio.addEventListener("change",()=>{playClick();answers[index]=String(i);list.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));label.classList.add("selected")});
+   const span=document.createElement("span");span.textContent=String.fromCharCode(65+i)+". "+opt;
+   label.append(radio,span);list.append(label);
+  });
+  body.append(list);
+  $("checkBtn").textContent=checked[index]?"Check again":"Check";
+  if(checked[index])showMCFeedback(q);
+ }else{
+  q.prompts.forEach((prompt,i)=>{
+   const wrap=document.createElement("div");wrap.className="write-item";
+   const lab=document.createElement("label");lab.textContent=prompt;
+   const ta=document.createElement("textarea");ta.placeholder="Write your answer here...";ta.value=(answers[index]||[])[i]||"";ta.rows= i===0?3:2;
+   ta.addEventListener("focus",playClick,{once:true});ta.addEventListener("input",()=>{const arr=Array.isArray(answers[index])?answers[index]:[];arr[i]=ta.value;answers[index]=arr});
+   wrap.append(lab,ta);body.append(wrap);
+  });
+  $("checkBtn").textContent="Hoàn thành câu này";
+  $("modelBtn").classList.remove("hidden");
+  if(checked[index])showWriteFeedback(q);
+ }
+ $("prevBtn").disabled=index===0;
+ $("nextBtn").textContent=index===questions.length-1?"Finish":"Next";
+}
+function showMCFeedback(q){
+ const ok=Number(answers[index])===q.correct;
+ const opts=document.querySelectorAll(".option");
+ opts.forEach((el,i)=>{el.classList.remove("correct","incorrect");if(i===q.correct)el.classList.add("correct");if(i===Number(answers[index])&&!ok)el.classList.add("incorrect")});
+ const fb=$("feedback");fb.className="feedback "+(ok?"good":"bad");
+ fb.textContent=(ok?"Chính xác! ":"Chưa chính xác. ")+q.explain;
+}
+function showWriteFeedback(q){
+ const fb=$("feedback");fb.className="feedback note";fb.textContent="Đã lưu câu trả lời. Đây là câu tự viết nên bạn hãy đối chiếu với gợi ý và tự đánh giá cách diễn đạt.";
+}
+function check(){
+ const q=questions[index];
+ if(q.type==="mc"){
+  if(answers[index]===undefined){$("feedback").className="feedback note";$("feedback").textContent="Bạn hãy chọn một đáp án trước nhé.";return}
+  checked[index]=true;showMCFeedback(q);if(Number(answers[index])===q.correct){playCorrect()}else{playIncorrect()}$("checkBtn").textContent="Check again";
+ }else{
+  const arr=Array.isArray(answers[index])?answers[index]:[];
+  if(!arr.some(x=>(x||"").trim())){$("feedback").className="feedback note";$("feedback").textContent="Bạn hãy nhập câu trả lời trước nhé.";return}
+  checked[index]=true;showWriteFeedback(q);
+ }
+}
+function showModel(){
+ const q=questions[index];if(q.type!=="write")return;
+ const box=$("modelAnswer");box.replaceChildren();
+ const title=document.createElement("strong");title.textContent="Gợi ý tham khảo";
+ box.append(title);
+ q.model.forEach((line,i)=>{const p=document.createElement("p");p.style.margin="7px 0 0";p.textContent=(q.prompts.length>1?q.prompts[i]+" ":"")+line;box.append(p)});
+ if(q.note){const n=document.createElement("p");n.className="small";n.style.margin="9px 0 0";n.textContent=q.note;box.append(n)}
+ box.classList.add("show");
+}
+function finish(){
+ $("practice").classList.add("hidden");$("result").style.display="block";
+ const mc=questions.map((q,i)=>({q,i})).filter(x=>x.q.type==="mc");
+ const correct=mc.filter(x=>answers[x.i]!==undefined&&Number(answers[x.i])===x.q.correct).length;
+ const pct=Math.round(correct/mc.length*100);
+ $("percent").textContent=pct+"%";$("scoreLine").textContent=`Trắc nghiệm: ${correct} / ${mc.length} câu đúng`;
+ $("resultLine").textContent=`Bạn đã hoàn thành ${questions.length} câu hỏi. Các câu tự viết được lưu để bạn xem lại trong phần tổng kết.`;
+ const list=$("reviewList");list.replaceChildren();
+ questions.forEach((q,i)=>{
+  const item=document.createElement("div");
+  if(q.type==="mc"){
+   const ok=answers[i]!==undefined&&Number(answers[i])===q.correct;
+   item.className="review-item "+(ok?"good":"bad");
+   item.textContent=`${i+1}. ${q.title.replace(/^Câu\\s+\\d+\\./,`Câu ${i+1}.`)}: ${answers[i]===undefined?"Chưa trả lời":(ok?"Đúng":"Chưa đúng")} – Đáp án: ${String.fromCharCode(65+q.correct)}. ${q.options[q.correct]}`;
+  }else{
+   item.className="review-item open";
+   const val=Array.isArray(answers[i])?answers[i].filter(Boolean).join(" | "):"";
+   item.textContent=`${i+1}. ${q.title.replace(/^Câu\\s+\\d+\\./,`Câu ${i+1}.`)}: ${val||"Chưa nhập câu trả lời"}`;
+  }
+  list.append(item);
+ });
+}
+function shuffleQuestions(){
+ const previous=questions.map(q=>q.title).join("|");
+ for(let attempt=0;attempt<8;attempt++){
+  for(let i=questions.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [questions[i],questions[j]]=[questions[j],questions[i]];
+  }
+  if(questions.map(q=>q.title).join("|")!==previous)break;
+ }
+}
+function restart(){shuffleQuestions();index=0;answers={};checked={};$("result").style.display="none";$("practice").classList.remove("hidden");render()}
+$("checkBtn").addEventListener("click",()=>{playClick();check()});
+$("modelBtn").addEventListener("click",()=>{playClick();showModel()});
+$("prevBtn").addEventListener("click",()=>{playClick();if(index>0){index--;render()}});
+$("nextBtn").addEventListener("click",()=>{playClick();if(index===questions.length-1){finish()}else{index++;render()}});
+$("restartBtn").addEventListener("click",()=>{playClick();restart()});
+shuffleQuestions();
+render();
+</script>
+</body>
+</html>
